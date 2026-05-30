@@ -1,99 +1,90 @@
-# UniSearcher - Intelligence Platform
+# UniSearcher - Application Web Complète
 
-Une plateforme de recherche de données avancée et gratuite hébergée sur GitHub Pages.
+Une application web moderne, minimaliste et performante pour la gestion et la recherche de fichiers avec authentification sécurisée.
 
-## 🌟 Caractéristiques
+## 🎯 Fonctionnalités
 
-- **Recherche Avancée** : Email, Nom d'utilisateur, Téléphone, Adresse IP, Domaine
-- **2.5B+ Records** : Accès à des milliards de données indexées
-- **Design Moderne** : Interface épurée et professionnelle (Noir/Vert)
-- **100% Gratuit** : Hébergé sur GitHub Pages, gratuit à vie
-- **Responsive** : Fonctionne sur tous les appareils
-- **Historique Local** : Stockage des recherches en localStorage
+### Utilisateurs Standards
+- ✅ Authentification (Google + Email/Mot de passe)
+- ✅ Tableau de bord personnel
+- ✅ Upload de fichiers (TXT, CSV, JSON, JSONL, SQL - max 1GB)
+- ✅ Recherche personnelle de fichiers
+- ✅ Parsing automatique des données (Nom, Prénom, Téléphone, etc.)
 
-## 🚀 Déploiement Rapide
+### Administration (boiesfilou@gmail.com)
+- ✅ Gestion complète des utilisateurs
+- ✅ Visualisation/Téléchargement/Suppression des fichiers
+- ✅ Gestion des catégories (Fédération, Opérateur, Services, FiveM, Steam, Xbox, Licences)
+- ✅ Modération du contenu
 
-### Option 1 : Fork ce Repository
+## 🏗️ Architecture
 
-1. Cliquez sur **"Fork"** en haut à droite
-2. Allez dans **Settings** → **Pages**
-3. Sélectionnez **"main"** comme source
-4. Votre site sera accessible à : `https://VOTRE_USERNAME.github.io/unisearcher`
+```
+UniSearcher/
+├── frontend/          # React + TailwindCSS
+├── backend/           # FastAPI + Python
+├── supabase/          # Configurations et migrations
+└── deployment/        # Scripts PythonAnywhere
+```
 
-### Option 2 : Créer un Nouveau Repository
+## 🔧 Stack Technologique
 
-1. Créez un nouveau repository `unisearcher`
-2. Uploadez les fichiers :
-   - `index.html`
-   - `style.css`
-   - `script.js`
-3. Allez dans **Settings** → **Pages**
-4. Sélectionnez **"main"** comme source
-5. Votre site sera accessible à : `https://VOTRE_USERNAME.github.io/unisearcher`
+- **Frontend**: React 18, TailwindCSS, Supabase JS Client
+- **Backend**: FastAPI, Python 3.10+
+- **Database**: PostgreSQL (Supabase)
+- **Storage**: Supabase Storage
+- **Authentication**: Supabase Auth (Google OAuth + Email)
+- **Deployment**: PythonAnywhere
 
-## 🌐 Ajouter un Domaine Personnalisé
+## 🚀 Démarrage Rapide
 
-### Étape 1 : Obtenir un Domaine Gratuit
+### Prérequis
+- Node.js 16+
+- Python 3.10+
+- Compte Supabase
+- Compte PythonAnywhere
 
-1. Allez sur [Freenom.com](https://www.freenom.com)
-2. Créez un compte
-3. Cherchez un domaine gratuit (.tk, .ml, .ga)
-4. Enregistrez-le gratuitement
+### Installation Frontend
+```bash
+cd frontend
+npm install
+npm start
+```
 
-### Étape 2 : Configurer le Domaine
+### Installation Backend
+```bash
+cd backend
+pip install -r requirements.txt
+python main.py
+```
 
-1. Sur Freenom, allez dans **Manage Domain** → **Manage Freenom DNS**
-2. Ajoutez un enregistrement CNAME :
-   - **Name** : www
-   - **Target** : VOTRE_USERNAME.github.io
+## 📋 Configuration Supabase
 
-3. Sur GitHub, allez dans **Settings** → **Pages** → **Custom domain**
-4. Entrez votre domaine (ex: unisearcher.tk)
+### Tables Requises
+1. `profiles` - Profils utilisateurs
+2. `files` - Métadonnées des fichiers uploadés
+3. `categories` - Catégories de recherche
+4. `parsed_data` - Données parsées des fichiers
 
-## 📊 Statistiques
+### Politiques RLS
+- Accès utilisateur à ses propres fichiers
+- Accès administrateur à tous les fichiers
+- Lecture seule des catégories
 
-- **Records Indexés** : 2.5 milliards+
-- **Utilisateurs** : 45,000+
-- **Recherches Totales** : 1.2 millions+
+## 🔐 Sécurité
 
-## 🔍 Types de Recherche
+- Admin identifié : `boiesfilou@gmail.com`
+- Authentification via Supabase Auth
+- Politiques Row Level Security (RLS) appliquées
+- Pas de credentials en dur dans le frontend
+- Variables d'environnement sécurisées
 
-| Type | Description |
-|------|-------------|
-| **Email** | Recherche par adresse email |
-| **Nom d'utilisateur** | Recherche par pseudo |
-| **Téléphone** | Recherche par numéro de téléphone |
-| **Adresse IP** | Recherche par adresse IP |
-| **Domaine** | Recherche par domaine web |
+## 📦 Déploiement PythonAnywhere
 
-## 💾 Historique Local
+```bash
+python deploy_pythonanywhere.py
+```
 
-Vos recherches sont sauvegardées localement dans votre navigateur (localStorage). Aucune donnée n'est envoyée à un serveur.
+## 📝 License
 
-## 🛡️ Avertissement Légal
-
-⚠️ **Cet outil est destiné à un usage légal uniquement.**
-
-- Respectez les lois locales concernant la protection des données
-- Respectez les droits à la vie privée
-- Utilisez cet outil uniquement à des fins de cybersécurité et de recherche
-- Les données affichées sont fictives et générées à titre d'exemple
-
-## 📝 Licence
-
-Ce projet est sous licence MIT. Vous êtes libre de l'utiliser, le modifier et le distribuer.
-
-## 🤝 Contribution
-
-Les contributions sont bienvenues ! N'hésitez pas à :
-- Signaler des bugs
-- Proposer des améliorations
-- Créer des pull requests
-
-## 📞 Support
-
-Pour toute question ou problème, créez une issue sur GitHub.
-
----
-
-**UniSearcher** - Plateforme de Recherche de Données | 2026
+MIT
