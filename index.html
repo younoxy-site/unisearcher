@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UniSearcher - Intelligence Platform</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="navbar">
+        <a href="/" class="logo">UniSearcher</a>
+        <div class="nav-links">
+            <a href="#home">Accueil</a>
+            <a href="#search">Recherche</a>
+            <a href="#about">À Propos</a>
+        </div>
+    </div>
+    
+    <div class="container">
+        <div class="hero" id="home">
+            <h1>UniSearcher</h1>
+            <p>Plateforme de recherche de données avancée</p>
+            <p style="color: #888888; font-size: 14px; margin-top: 1rem;">Accédez à 2.5 milliards de records indexés en temps réel</p>
+        </div>
+        
+        <div class="stats">
+            <div class="stat-card">
+                <div class="stat-number">2.5B+</div>
+                <div class="stat-label">Records Indexés</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">1.2M</div>
+                <div class="stat-label">Recherches</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">45K</div>
+                <div class="stat-label">Utilisateurs</div>
+            </div>
+        </div>
+        
+        <div class="box" id="search">
+            <h2>Recherche Avancée</h2>
+            <p style="color: #888888; margin-bottom: 1rem; font-size: 14px;">Recherchez dans nos bases de données de breaches et fuites de données</p>
+            
+            <form id="searchForm">
+                <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
+                    <select id="queryType" style="flex: 0.3; min-width: 150px;">
+                        <option value="email">Email</option>
+                        <option value="username">Nom d'utilisateur</option>
+                        <option value="phone">Téléphone</option>
+                        <option value="ip">Adresse IP</option>
+                        <option value="domain">Domaine</option>
+                    </select>
+                    <input type="text" id="queryValue" placeholder="Entrez votre recherche..." required style="flex: 1; min-width: 200px;">
+                    <button type="submit" class="btn">Rechercher</button>
+                </div>
+            </form>
+            
+            <div id="results"></div>
+        </div>
+        
+        <div class="box" id="about">
+            <h2>À Propos</h2>
+            <p style="color: #888888; line-height: 1.6;">
+                UniSearcher est une plateforme de recherche de données avancée qui agrège les informations 
+                provenant de fuites de données publiques et de breaches documentés. Notre mission est de fournir 
+                un accès rapide et fiable aux données de sécurité pour les professionnels de la cybersécurité 
+                et les chercheurs en sécurité informatique.
+            </p>
+            <p style="color: #888888; margin-top: 1rem; font-size: 12px;">
+                ⚠️ Avertissement : Cet outil est destiné à un usage légal uniquement. Respectez les lois locales 
+                concernant la protection des données et la vie privée.
+            </p>
+        </div>
+    </div>
+    
+    <div class="footer">
+        <p>&copy; 2026 UniSearcher. Tous droits réservés.</p>
+        <p style="font-size: 11px; margin-top: 0.5rem;">Données mises à jour en temps réel</p>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>
